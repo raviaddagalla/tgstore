@@ -1,0 +1,37 @@
+version: "3.9"
+
+services:
+  # ─── FastAPI + Telethon backend ───────────────────────────────
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: tgstore_api
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "8000:8000"
+    depends_on:
+      - mongo
+    volumes:
+      - ./frontend:/app/frontend:ro   # serve frontend from backend
+    networks:
+      - tgstore_net
+
+  # ─── MongoDB ────────────────────────────────────────────────────
+  mongo:
+    image: mongo:7
+    container_name: tgstore_mongo
+    restart: unless-stopped
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - tgstore_net
+    # No external port exposure — only internal network access
+
+volumes:
+  mongo_data:
+
+networks:
+  tgstore_net:
+    driver: bridge

@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+telethon
+motor
+python-multipart
+pydantic-settings
+python-dotenv
+cryptg
